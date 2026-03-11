@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/health.ts", "use": "@vercel/node" },
+    { "src": "api/feed.ts", "use": "@vercel/node" },
+    { "src": "api/events.ts", "use": "@vercel/node" },
+    { "src": "api/hcs/messages.ts", "use": "@vercel/node" }
+  ],
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/health.ts" },
+    { "source": "/api/feed", "destination": "/api/feed.ts" },
+    { "source": "/api/events", "destination": "/api/events.ts" },
+    { "source": "/api/hcs/messages", "destination": "/api/hcs/messages.ts" }
+  ],
+  "env": {
+    "HCS_TOPIC_ID": "0.0.8147799",
+    "ORACLE_ADDRESS": "0xAB39e429aB25695B610865A406b59B35F9a2bFB5",
+    "VAULT_ADDRESS": "0xc6d620DE4ae2aea152578F6Fb2589ada06f8Fc57",
+    "HEDERA_TESTNET_RPC": "https://testnet.hashio.io/api"
+  }
+}
