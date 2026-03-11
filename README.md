@@ -1,16 +1,53 @@
-# VolSynth Protocol
+<div align="center">
 
-### Volatility-Adaptive Synthetic Asset Protocol on Hedera
+<h1>VolSynth Protocol</h1>
 
-**Hackathon:** Hedera Hello Future Apex 2026 | **Track:** DeFi & Tokenization
+<h3>Volatility‑Adaptive Synthetic Gold on Hedera</h3>
+
+<p>
+  <strong>Dynamic collateral. On‑chain proof. Built for real‑time markets.</strong>
+</p>
+
+<p>
+  <a href="https://volsynth.ibxlab.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Live_Demo-VolSynth-%2300A186?style=for-the-badge" alt="VolSynth Live Demo" />
+  </a>
+  <a href="https://youtu.be/9mPv6EJ7A7k" target="_blank">
+    <img src="https://img.shields.io/badge/Watch_Demo-YouTube-red?style=for-the-badge&logo=youtube" alt="Video Demo" />
+  </a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Network-Hedera_Testnet-592C82?style=for-the-badge&logo=hedera" alt="Hedera Testnet" />
+  <img src="https://img.shields.io/badge/Oracles-Pyth_Network-772CE8?style=for-the-badge" alt="Pyth Network" />
+</p>
+
+</div>
+
+---
+
+### Live Demo & Video
+
+- **Live dApp**: [https://volsynth.ibxlab.com/](https://volsynth.ibxlab.com/)
+- **Video walkthrough**: [https://youtu.be/9mPv6EJ7A7k](https://youtu.be/9mPv6EJ7A7k)
 
 ---
 
 ## What is VolSynth?
 
-VolSynth lets users deposit HBAR collateral to mint **sGOLD** (synthetic gold). A real-time volatility engine using Pyth oracle price feeds dynamically adjusts collateral ratios (130%/150%/200%), and every change is logged immutably on HCS (Hedera Consensus Service).
+VolSynth lets users deposit HBAR collateral to mint **sGOLD** (synthetic gold). A real-time volatility engine using Pyth oracle price feeds dynamically adjusts collateral ratios (130% / 150% / 200%), and every change is logged immutably on HCS (Hedera Consensus Service).
 
 **One-liner:** *"The only chain with sub-second finality and sub-cent fees where dynamic collateral ratios can actually outpace market volatility — and prove it on-chain."*
+
+---
+
+## Key Features
+
+- **Volatility‑adaptive collateral**: Annualized volatility from Pyth feeds drives live CR tiers, tightening or relaxing leverage as markets move.
+- **Native sGOLD on HTS**: sGOLD is a first-class Hedera token, not an ERC‑20 wrapper.
+- **On‑chain audit trail (HCS)**: Every collateral ratio change and risk event is streamed to a dedicated HCS topic for verifiable analytics.
+- **Full-stack reference implementation**: Solidity + Hardhat, Node.js relay, and React/Vite/Tailwind frontend with real‑time charts.
+- **Gas‑efficient oracle integration**: Pyth pull model with a compact volatility ring buffer.
 
 ---
 
@@ -29,31 +66,31 @@ VolSynth lets users deposit HBAR collateral to mint **sGOLD** (synthetic gold). 
 
 ---
 
-## Architecture
+## Architecture (3D Mental Model)
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        FRONTEND (React + Vite + Tailwind)           │
-│   Dashboard │ Mint/Burn UI │ Position Panel │ HCS Audit Feed        │
-└──────────────────────────┬──────────────────────────────────────────┘
-                           │ ethers.js v6
-┌──────────────────────────▼──────────────────────────────────────────┐
-│                     HEDERA EVM LAYER (Chain ID 296)                  │
-│                                                                      │
-│  ┌─────────────────┐  ┌──────────────────┐  ┌────────────────────┐  │
-│  │ VolatilityOracle │  │  SynthVault       │  │  SynthMinter       │  │
-│  │ (Pyth + Vol Eng) │  │  (Collateral Mgr) │  │  (HTS Token Mgr)   │  │
-│  └────────┬─────────┘  └────────┬─────────┘  └────────┬───────────┘  │
-│           │                     │                      │              │
-│  ┌────────▼─────────────────────▼──────────────────────▼───────────┐ │
-│  │              Pyth Network Price Feeds (Pull Model)               │ │
-│  └───────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────┘
-                                   │
-                    ┌──────────────▼──────────────┐
-                    │   HCS Relay (Node.js)        │
-                    │   Events → HCS Audit Log     │
-                    └─────────────────────────────┘
+```text
+┌────────────────────────────────────────────────────────────────────────────┐
+│                           FRONTEND (React + Vite)                         │
+│  Tailwind UI · Volatility HUD · Mint/Burn Console · Live HCS Audit Feed  │
+└───────────────────────────────┬───────────────────────────────────────────┘
+                                │ ethers.js v6 (JSON‑RPC)
+┌───────────────────────────────▼───────────────────────────────────────────┐
+│                        HEDERA EVM LAYER (Chain ID 296)                   │
+│                                                                           │
+│   ┌──────────────────────┐   ┌────────────────────┐   ┌────────────────┐ │
+│   │   VolatilityOracle   │   │    SynthVault      │   │   SynthMinter  │ │
+│   │  (Pyth + Vol Engine) │   │ (Collateral Logic) │   │  (HTS Manager) │ │
+│   └─────────┬────────────┘   └──────────┬─────────┘   └───────┬────────┘ │
+│             │                           │                     │          │
+│   ┌─────────▼───────────────────────────▼─────────────────────▼────────┐ │
+│   │                  Pyth Network Price Feeds (Pull Model)             │ │
+│   └────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────┘
+                                │
+                 ┌──────────────▼──────────────┐
+                 │     HCS Relay (Node.js)     │
+                 │  Contract Events → HCS Log  │
+                 └─────────────────────────────┘
 ```
 
 ---
@@ -139,5 +176,3 @@ cd contracts && ORACLE_ADDRESS=0xAB39e429aB25695B610865A406b59B35F9a2bFB5 \
 | **Pyth Oracle** | Live XAU/USD and HBAR/USD price feeds |
 
 ---
-
-*Built for the Hedera Hello Future Apex Hackathon 2026 | DeFi & Tokenization Track*
