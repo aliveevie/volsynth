@@ -1,0 +1,28 @@
+{
+  "name": "@volsynth/relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "tsx src/server.ts",
+    "relay": "tsx src/index.ts",
+    "create-topic": "tsx src/createTopic.ts",
+    "seed-hcs": "tsx src/seedHCS.ts"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "^2.46.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "ethers": "^6.0.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "@vercel/node": "^5.6.12",
+    "ts-node": "^10.9.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}
